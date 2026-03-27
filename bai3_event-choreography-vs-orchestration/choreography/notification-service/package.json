@@ -1,0 +1,11 @@
+{
+    "name": "notification-choreography-service",
+    "version": "1.0.0",
+    "type": "commonjs",
+    "scripts": {
+        "start": "node src/index.js"
+    },
+    "dependencies": {
+        "ioredis": "^5.4.1"
+    }
+}

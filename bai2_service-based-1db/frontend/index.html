@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bai 2 - Service Based Demo</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h1>Service-Based Architecture Demo</h1>
+        <p>3 backend services (Users, Products, Orders) + 1 shared PostgreSQL.</p>
+
+        <section class="card">
+            <h2>Create User</h2>
+            <input id="userName" placeholder="Name" />
+            <input id="userEmail" placeholder="Email" />
+            <button onclick="createUser()">Add User</button>
+        </section>
+
+        <section class="card">
+            <h2>Create Product</h2>
+            <input id="productName" placeholder="Product name" />
+            <input id="productPrice" type="number" min="0" step="0.01" placeholder="Price" />
+            <button onclick="createProduct()">Add Product</button>
+        </section>
+
+        <section class="card">
+            <h2>Create Order</h2>
+            <input id="orderUserId" type="number" min="1" placeholder="User ID" />
+            <input id="orderProductId" type="number" min="1" placeholder="Product ID" />
+            <input id="orderQty" type="number" min="1" placeholder="Qty" />
+            <button onclick="createOrder()">Create Order</button>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h2>Users</h2>
+                <button onclick="loadUsers()">Refresh</button>
+                <pre id="users"></pre>
+            </div>
+            <div class="card">
+                <h2>Products</h2>
+                <button onclick="loadProducts()">Refresh</button>
+                <pre id="products"></pre>
+            </div>
+            <div class="card">
+                <h2>Orders</h2>
+                <button onclick="loadOrders()">Refresh</button>
+                <pre id="orders"></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Status</h2>
+            <pre id="status">Ready.</pre>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

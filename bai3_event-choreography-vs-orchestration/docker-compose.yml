@@ -1,0 +1,98 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: bai3-redis
+    ports:
+      - "6380:6379"
+
+  order-service:
+    build: ./choreography/order-service
+    container_name: bai3-order-service
+    environment:
+      PORT: 4101
+      REDIS_URL: redis://redis:6379
+      EVENT_CHANNEL: food.events
+    depends_on:
+      - redis
+    ports:
+      - "4101:4101"
+
+  payment-service:
+    build: ./choreography/payment-service
+    container_name: bai3-payment-service
+    environment:
+      REDIS_URL: redis://redis:6379
+      EVENT_CHANNEL: food.events
+      PAYMENT_FAIL_RATE: 0.2
+    depends_on:
+      - redis
+
+  kitchen-service:
+    build: ./choreography/kitchen-service
+    container_name: bai3-kitchen-service
+    environment:
+      REDIS_URL: redis://redis:6379
+      EVENT_CHANNEL: food.events
+    depends_on:
+      - redis
+
+  delivery-service:
+    build: ./choreography/delivery-service
+    container_name: bai3-delivery-service
+    environment:
+      REDIS_URL: redis://redis:6379
+      EVENT_CHANNEL: food.events
+    depends_on:
+      - redis
+
+  notification-service:
+    build: ./choreography/notification-service
+    container_name: bai3-notification-service
+    environment:
+      REDIS_URL: redis://redis:6379
+      EVENT_CHANNEL: food.events
+    depends_on:
+      - redis
+
+  orchestrator:
+    build: ./orchestration/orchestrator
+    container_name: bai3-orchestrator
+    environment:
+      PORT: 4201
+      PAYMENT_URL: http://payment-worker:4202
+      KITCHEN_URL: http://kitchen-worker:4203
+      DELIVERY_URL: http://delivery-worker:4204
+      MAX_RETRIES: 2
+      REQUEST_TIMEOUT_MS: 2500
+    depends_on:
+      - payment-worker
+      - kitchen-worker
+      - delivery-worker
+    ports:
+      - "4201:4201"
+
+  payment-worker:
+    build: ./orchestration/payment-worker
+    container_name: bai3-payment-worker
+    environment:
+      PORT: 4202
+      PAYMENT_FAIL_RATE: 0.2
+    ports:
+      - "4202:4202"
+
+  kitchen-worker:
+    build: ./orchestration/kitchen-worker
+    container_name: bai3-kitchen-worker
+    environment:
+      PORT: 4203
+    ports:
+      - "4203:4203"
+
+  delivery-worker:
+    build: ./orchestration/delivery-worker
+    container_name: bai3-delivery-worker
+    environment:
+      PORT: 4204
+      DELIVERY_FAIL_RATE: 0.1
+    ports:
+      - "4204:4204"
